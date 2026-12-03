@@ -1,0 +1,11 @@
+{
+  "products": [
+    {"id":"p1","name":"Laptop","price":50000,"stock":8},
+    {"id":"p2","name":"Keyboard","price":1500,"stock":30},
+    {"id":"p3","name":"Mouse","price":700,"stock":60}
+  ],
+  "orders": [
+    {"id":"o1","productId":"p2","quantity":2,"status":"NEW"},
+    {"id":"o2","productId":"p1","quantity":1,"status":"PAID"}
+  ]
+}

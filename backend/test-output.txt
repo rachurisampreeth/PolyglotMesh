@@ -1,0 +1,195 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[INFO] 
+[INFO] ---------------< com.polyglotmesh:polyglotmesh-backend >----------------
+[INFO] Building PolyglotMesh 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ polyglotmesh-backend ---
+[INFO] Deleting C:\Users\sampr\Downloads\PolyglotMesh_20Day_Fresh_Project\PolyglotMesh_20Day_Fresh\backend\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ polyglotmesh-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ polyglotmesh-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug parameters release 21] to target\classes
+[INFO] /C:/Users/sampr/Downloads/PolyglotMesh_20Day_Fresh_Project/PolyglotMesh_20Day_Fresh/backend/src/main/java/com/polyglotmesh/runtime/PolyglotRunner.java: C:\Users\sampr\Downloads\PolyglotMesh_20Day_Fresh_Project\PolyglotMesh_20Day_Fresh\backend\src\main\java\com\polyglotmesh\runtime\PolyglotRunner.java uses unchecked or unsafe operations.
+[INFO] /C:/Users/sampr/Downloads/PolyglotMesh_20Day_Fresh_Project/PolyglotMesh_20Day_Fresh/backend/src/main/java/com/polyglotmesh/runtime/PolyglotRunner.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ polyglotmesh-backend ---
+[INFO] skip non existing resourceDirectory C:\Users\sampr\Downloads\PolyglotMesh_20Day_Fresh_Project\PolyglotMesh_20Day_Fresh\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ polyglotmesh-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ polyglotmesh-backend ---
+[WARNING]  Parameter 'systemProperties' is deprecated: use systemPropertyVariables instead
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.polyglotmesh.ApiIntegrationTest
+21:23:05.207 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.polyglotmesh.ApiIntegrationTest]: ApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:23:05.579 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.polyglotmesh.PolyglotMeshApplication for test class com.polyglotmesh.ApiIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-24T21:23:06.817+05:30  INFO 20500 --- [PolyglotMesh] [           main] com.polyglotmesh.ApiIntegrationTest      : Starting ApiIntegrationTest using Java 25.0.5.1 with PID 20500 (started by sampr in C:\Users\sampr\Downloads\PolyglotMesh_20Day_Fresh_Project\PolyglotMesh_20Day_Fresh\backend)
+2026-11-24T21:23:06.819+05:30  INFO 20500 --- [PolyglotMesh] [           main] com.polyglotmesh.ApiIntegrationTest      : No active profile set, falling back to 1 default profile: "default"
+2026-11-24T21:23:07.941+05:30  INFO 20500 --- [PolyglotMesh] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-24T21:23:08.227+05:30  INFO 20500 --- [PolyglotMesh] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 268 ms. Found 3 JPA repository interfaces.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by io.netty.util.internal.PlatformDependent0$2 (file:/C:/Users/sampr/.m2/repository/io/netty/netty-common/4.1.135.Final/netty-common-4.1.135.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$2
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+2026-11-24T21:23:09.579+05:30  INFO 20500 --- [PolyglotMesh] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-24T21:23:09.688+05:30  INFO 20500 --- [PolyglotMesh] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-11-24T21:23:09.742+05:30  INFO 20500 --- [PolyglotMesh] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-24T21:23:10.332+05:30  INFO 20500 --- [PolyglotMesh] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-24T21:23:10.398+05:30  INFO 20500 --- [PolyglotMesh] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-24T21:23:10.669+05:30  INFO 20500 --- [PolyglotMesh] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:integration user=SA
+2026-11-24T21:23:10.671+05:30  INFO 20500 --- [PolyglotMesh] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-24T21:23:10.763+05:30  INFO 20500 --- [PolyglotMesh] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-24T21:23:12.155+05:30  INFO 20500 --- [PolyglotMesh] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-24T21:23:12.255+05:30  INFO 20500 --- [PolyglotMesh] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.oracle.truffle.polyglot.JDKSupport in an unnamed module (file:/C:/Users/sampr/.m2/repository/org/graalvm/truffle/truffle-api/25.6.5.1/truffle-api-25.6.5.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[engine] WARNING: The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+As a result, the optimized Truffle runtime is unavailable, and Truffle cannot provide native access to languages and tools.
+To customize the behavior of this warning, use the 'polyglotimpl.AttachLibraryFailureAction' system property.
+Allowed values are:
+  - ignore:    Do not print this warning.
+  - warn:      Print this warning (default value).
+  - diagnose:  Print this warning along with the exception cause.
+  - throw:     Throw an exception instead of printing this warning.
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[engine] WARNING: The polyglot engine uses a fallback runtime that does not support runtime compilation to native code.
+Execution without runtime compilation will negatively impact the guest application performance.
+The following cause was found: The Truffle attach library is not available or cannot be loaded. The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+For more information see: https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support.
+To disable this warning use the '--engine.WarnInterpreterOnly=false' option or the '-Dpolyglot.engine.WarnInterpreterOnly=false' system property.
+2026-11-24T21:23:14.829+05:30  INFO 20500 --- [PolyglotMesh] [           main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port 55785 (http)
+2026-11-24T21:23:14.846+05:30  INFO 20500 --- [PolyglotMesh] [           main] com.polyglotmesh.ApiIntegrationTest      : Started ApiIntegrationTest in 8.861 seconds (process running for 11.603)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\sampr\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.55 s -- in com.polyglotmesh.ApiIntegrationTest
+[INFO] Running com.polyglotmesh.MongoMockTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.polyglotmesh.MongoMockTest
+[INFO] Running com.polyglotmesh.PolyglotRunnerTest
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[engine] WARNING: The polyglot engine uses a fallback runtime that does not support runtime compilation to native code.
+Execution without runtime compilation will negatively impact the guest application performance.
+The following cause was found: The Truffle attach library is not available or cannot be loaded. The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+For more information see: https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support.
+To disable this warning use the '--engine.WarnInterpreterOnly=false' option or the '-Dpolyglot.engine.WarnInterpreterOnly=false' system property.
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[engine] WARNING: The polyglot engine uses a fallback runtime that does not support runtime compilation to native code.
+Execution without runtime compilation will negatively impact the guest application performance.
+The following cause was found: The Truffle attach library is not available or cannot be loaded. The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+For more information see: https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support.
+To disable this warning use the '--engine.WarnInterpreterOnly=false' option or the '-Dpolyglot.engine.WarnInterpreterOnly=false' system property.
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[engine] WARNING: The polyglot engine uses a fallback runtime that does not support runtime compilation to native code.
+Execution without runtime compilation will negatively impact the guest application performance.
+The following cause was found: The Truffle attach library is not available or cannot be loaded. The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+For more information see: https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support.
+To disable this warning use the '--engine.WarnInterpreterOnly=false' option or the '-Dpolyglot.engine.WarnInterpreterOnly=false' system property.
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[engine] WARNING: The polyglot engine uses a fallback runtime that does not support runtime compilation to native code.
+Execution without runtime compilation will negatively impact the guest application performance.
+The following cause was found: The Truffle attach library is not available or cannot be loaded. The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+For more information see: https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support.
+To disable this warning use the '--engine.WarnInterpreterOnly=false' option or the '-Dpolyglot.engine.WarnInterpreterOnly=false' system property.
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[engine] WARNING: The polyglot engine uses a fallback runtime that does not support runtime compilation to native code.
+Execution without runtime compilation will negatively impact the guest application performance.
+The following cause was found: The Truffle attach library is not available or cannot be loaded. The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+For more information see: https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support.
+To disable this warning use the '--engine.WarnInterpreterOnly=false' option or the '-Dpolyglot.engine.WarnInterpreterOnly=false' system property.
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[engine] WARNING: The polyglot engine uses a fallback runtime that does not support runtime compilation to native code.
+Execution without runtime compilation will negatively impact the guest application performance.
+The following cause was found: The Truffle attach library is not available or cannot be loaded. The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+For more information see: https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support.
+To disable this warning use the '--engine.WarnInterpreterOnly=false' option or the '-Dpolyglot.engine.WarnInterpreterOnly=false' system property.
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[engine] WARNING: The polyglot engine uses a fallback runtime that does not support runtime compilation to native code.
+Execution without runtime compilation will negatively impact the guest application performance.
+The following cause was found: The Truffle attach library is not available or cannot be loaded. The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+For more information see: https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support.
+To disable this warning use the '--engine.WarnInterpreterOnly=false' option or the '-Dpolyglot.engine.WarnInterpreterOnly=false' system property.
+[To redirect Truffle log output to a file use one of the following options:
+* '--log.file=<path>' if the option is passed using a guest language launcher.
+* '-Dpolyglot.log.file=<path>' if the option is passed using the host Java launcher.
+* Configure logging using the polyglot embedding API.]
+[engine] WARNING: The polyglot engine uses a fallback runtime that does not support runtime compilation to native code.
+Execution without runtime compilation will negatively impact the guest application performance.
+The following cause was found: The Truffle attach library is not available or cannot be loaded. The TruffleAttach library at 'C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll' could not be loaded: C:\Users\sampr\AppData\Local\org.graalvm.polyglot\engine\libtruffleattach\5d3e09956a7a39efb0f2c4087aa844eaa60ae18a6aa7f88c3f7ca7e836d4e45e\bin\truffleattach.dll: An Application Control policy has blocked this file. A common cause is that Truffle JARs are loaded by multiple class loaders. Load polyglot languages and their dependencies from a common parent class loader, such as the application class path or module path.
+For more information see: https://www.graalvm.org/latest/reference-manual/embed-languages/#runtime-optimization-support.
+To disable this warning use the '--engine.WarnInterpreterOnly=false' option or the '-Dpolyglot.engine.WarnInterpreterOnly=false' system property.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.20 s -- in com.polyglotmesh.PolyglotRunnerTest
+[INFO] Running com.polyglotmesh.PricingMathTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.polyglotmesh.PricingMathTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  36.362 s
+[INFO] Finished at: 2026-11-24T21:23:29+05:30
+[INFO] ------------------------------------------------------------------------
