@@ -1,4 +1,4 @@
-# Sandbox Security Review (educational only)
+# Runtime Security & Isolation
 
 | Control | Implementation | Important limitation |
 |---|---|---|

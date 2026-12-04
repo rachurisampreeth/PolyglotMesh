@@ -17,7 +17,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicReference;
 
-/** Educational sandbox: use OS/container isolation before exposing to untrusted public users. */
+/** Restricted runtime: additional OS/container isolation is required for untrusted public workloads. */
 @Service
 public class PolyglotRunner {
     private static final java.util.function.Predicate<Source> COUNT_ALL = source -> true;

@@ -47,7 +47,7 @@ public class WorkspaceController {
     @GetMapping("/api/health")
     public Map<String, Object> health() {
         return Map.of("status", "UP", "service", "PolyglotMesh", "languages", List.of("python", "javascript"),
-            "security", "local-educational-demo", "timestamp", Instant.now().toString());
+            "security", "restricted-local-runtime", "timestamp", Instant.now().toString());
     }
     @PostMapping("/api/execute")
     public Mono<ExecuteResponse> execute(@RequestBody ExecuteRequest request) {

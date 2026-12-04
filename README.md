@@ -1,4 +1,4 @@
-﻿# PolyglotMesh
+# PolyglotMesh
 
 A full-stack, multi-language execution environment powered by GraalVM, Spring Boot and React.
 
@@ -137,7 +137,7 @@ Additional API tests and sample scripts are available in the postman, samples an
 ## Limitations
 
 - Java is supported as an editor-only language.
-- Intended for local development and educational demonstrations.
+- Configured for local execution. Public deployment requires additional runtime isolation.
 - Restricted contexts are not a substitute for OS-level isolation.
 - Dedicated memory isolation is not implemented.
 - Native-image compilation is outside the verified release.
