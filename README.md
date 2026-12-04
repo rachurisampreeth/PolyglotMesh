@@ -1,99 +1,150 @@
-# PolyglotMesh · 20-Day Full-Stack Project
+﻿# PolyglotMesh
 
-**Greenfield implementation** of the four-person original plan: GraalVM Polyglot execution, guarded Python + JS sandbox, React/Monaco multi-tab IDE, Spring Boot WebFlux backend, HashMap no-JSON audit, metrics/comparison, MongoMock data, H2 script management, test assets, Postman collection, native-image setup, benchmark tooling and presentation material.
+A full-stack, multi-language execution environment powered by GraalVM, Spring Boot and React.
 
-> **Delivery status**: Source files and materials are provided in this ZIP, but builds, native executable, UI rendering, API test outcomes, GitHub team access, screenshots, presentations and actual review submissions **have not been verified or performed in the recipient's environment**. See `IMPLEMENTATION_STATUS.md` and `RELEASE_CHECKLIST.md`. The presence of a feature's code is not proof it works on your machine. The native `.exe` is not included.
+PolyglotMesh enables Python and JavaScript execution within a Java application, demonstrating cross-language interoperability, restricted execution contexts and performance monitoring through an interactive web interface.
 
-## System diagram
+## Features
 
-```text
-React + Vite + Monaco + Recharts (localhost:7070)
-          |
-          | REST /api/...
-          v
-Spring Boot 3.5 WebFlux (localhost:7071)
-  |-- API controller (boundedElastic for blocking work)
-  |-- PolyglotRunner -> shared GraalVM Engine
-  |                      + fresh restricted Context per execution
-  |                      + bounded worker pool + timeout + statement/output limits
-  |                      + GraalPy / GraalJS
-  |-- MongoMock (read-only products/orders + guest db.find)
-  |-- Price comparison service -> Python execution + HTTP localhost:/mock/price
-  |-- H2 + JPA: script CRUD, execution log, comparison history
+- Monaco-based code editor with multiple language tabs
+- Python and JavaScript execution
+- Java HashMap interoperability
+- Cross-language pricing pipeline
+- Execution timeouts and output limits
+- Mock database explorer
+- Persistent script library
+- Execution history and performance analytics
+- REST APIs and automated tests
+
+## Tech Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite, Monaco Editor, Recharts |
+| Backend | Java, Spring Boot, WebFlux |
+| Runtime | GraalVM Polyglot |
+| Database | H2, Spring Data JPA |
+| Build Tools | Maven, npm |
+| Testing | JUnit, Postman |
+
+## Getting Started
+
+### Prerequisites
+
+- GraalVM JDK 25 (tested with Oracle GraalVM 25.0.5.1)
+- Apache Maven 3.9 or later
+- Node.js 22.12+ or 24 LTS
+- Git
+
+Configure JAVA_HOME to point to your GraalVM installation and add its bin directory to PATH.
+
+Verify your installations:
+
+```bash
+java -version
+mvn -version
+node -v
+npm -v
 ```
 
-## Requirements
+### 1. Clone the repository
 
-- Windows 10/11, Linux or macOS; **GraalVM JDK 25** (recommended for the selected Polyglot dependencies 25.3.4.1), Maven 3.9+, Node.js 20.19+ or 22.12+, npm.
-- For Windows **native image**: GraalVM Native Image + Microsoft Visual Studio C++ Build Tools (MSVC) and Windows SDK; open **x64 Native Tools Command Prompt**. Native builds are also possible on Linux with supported compiler tools. Building GraalPy + Spring Boot into a native image is resource-intensive; full compatibility needs on-machine verification.
-- **JDK 21** can compile the source target but may run Polyglot 25.3 in *interpreter fallback* and is **not** a matching optimized runtime. Align build/runtime GraalVM 25 for native/AOT work.
+```bash
+git clone https://github.com/rachurisampreeth/PolyglotMesh.git
+cd PolyglotMesh
+```
 
-## Run in two terminals
+### 2. Start the backend
 
-### Terminal 1 (backend)
-
-```bat
+```bash
 cd backend
-mvn clean test
 mvn spring-boot:run
 ```
 
-Health: `http://localhost:7071/api/health`. To use another port set environment `PORT`, but update `MOCK_BASE_URL` and `frontend/.env` to match.
+Backend: http://localhost:7071
 
-### Terminal 2 (frontend)
+### 3. Start the frontend
 
-```bat
+Open a second terminal in the project root.
+
+```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:7070`.
+Frontend: http://localhost:7070
 
-**Optional**: Copy `frontend/.env.example` to `.env` and set `VITE_API_BASE`. React Monaco code executes only in Python and JavaScript. Java tab is for highlighting and editing, not arbitrary Java compilation.
+Open the frontend URL in your browser.
 
-## Test from CMD
+## Quick Example
 
-```bat
-curl.exe http://localhost:7071/api/health
-curl.exe -X POST http://localhost:7071/api/execute -H "Content-Type: application/json" -d "{\"mode\":\"single\",\"language\":\"javascript\",\"code\":\"result = 2 + 2;\"}"
+Select Python in the editor:
+
+```python
+a = 10
+b = 20
+result = a + b
+print(result)
 ```
 
-Or import `postman/PolyglotMesh.postman_collection.json` and `postman/PolyglotMesh.local.postman_environment.json` into Postman. The test scripts in `samples/good/` and `samples/attacks/` are for a local test instance only.
+Or select JavaScript:
 
-## Native build / JVM vs native comparison
+```javascript
+const a = 10;
+const b = 20;
+result = a + b;
+```
 
-```bat
+Expected result: 30.
+
+The first execution may take longer due to runtime initialization.
+
+## Architecture
+
+```text
+React + Monaco Editor
+         |
+      REST API
+         |
+Spring Boot WebFlux
+         |
+   GraalVM Polyglot
+     /          \
+  Python      JavaScript
+
+   H2 Database + MongoMock
+```
+
+## Testing
+
+Run backend tests:
+
+```bash
 cd backend
-mvn -Pnative native:compile
+mvn test
 ```
 
-Run the generated executable from `backend/target/`. On Windows use MSVC x64 native command prompt. See `docs/NATIVE_BUILD.md` (compiler setup, JDK compatibility, standalone fallback, reflection guidance). **Do not treat a successful package/JAR build as a successful native image build.** After building, test Python, JavaScript, audit, timeout and REST endpoints in the binary, then use `scripts/startup_benchmark.py` to gather actual startup readings in `docs/results/startup.csv`.
+Build the frontend:
 
-## Where things are
+```bash
+cd frontend
+npm run build
+```
 
-| Path | What it contains |
-|---|---|
-| `backend/` | Spring WebFlux, GraalVM Polyglot, H2/JPA, comparison and tests |
-| `frontend/` | React, Monaco, Recharts, tabs, JSON input, errors, Save/Load, metrics, MongoMock |
-| `fallback-native-js/` | Smaller native JS-only CLI as contingency (not full Spring Boot) |
-| `postman/` | Importable collection and local environment |
-| `samples/` | Five+ working scripts, ten attack scripts, JSON sample dataset |
-| `tests/` | Scenario CSV + documented expected/actual and automation tools |
-| `scripts/` | JVM/native startup measurement, API regression, comparison automation |
-| `docs/` | Setup, architecture, native steps, security, presentations notes, test instructions |
-| `slides/` | Prepared presentation decks with **evidence placeholders** |
-| `TASK_BOARD.csv` | 80 original tasks assigned to four members |
-| `RELEASE_CHECKLIST.md` | Human and technical acceptance gates |
+Additional API tests and sample scripts are available in the postman, samples and tests directories.
 
-## Team workflow
+## Limitations
 
-Branches `main`, `sampreeth`, `shagun`, `aastha`, `fazal` need to be created in your own GitHub repository; invitations and PRs require the owner's access. `CONTRACTS.md` defines the shared interface. This archive does **not** automatically create a remote, invite members, merge branches, make releases or upload a video.
+- Java is supported as an editor-only language.
+- Intended for local development and educational demonstrations.
+- Restricted contexts are not a substitute for OS-level isolation.
+- Dedicated memory isolation is not implemented.
+- Native-image compilation is outside the verified release.
+- Do not expose the execution API directly to untrusted public users.
 
-## Security disclosure
+## Developer
 
-This is an **educational local demo**. GraalVM Context restrictions alone do **not** guarantee complete isolation of malicious code, especially against resource exhaustion or platform vulnerabilities. For genuinely untrusted external workloads, run each execution in a separate OS process/container with filesystem, network, CPU, memory and process limits and access controls. Do not expose port 7071 to the public Internet without a proper security architecture.
+Maintained by Sampreeth Rachuri.
 
-## Performance disclosure
-
-The mock endpoint intentionally waits 40 ms (configurable). The adapters implement the same numeric price formula but different runtimes, so results do not prove native/Python is faster than HTTP. JVM vs native startup measurements are not prefilled with invented numbers.
+Portfolio project exploring full-stack development, GraalVM interoperability and runtime sandboxing.

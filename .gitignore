@@ -21,3 +21,14 @@ docs/results/*.csv
 # Never commit local env overrides
 **/.env.*
 !**/.env.example
+
+# Internal development documents
+/TASK_BOARD.csv
+/IMPLEMENTATION_STATUS.md
+/RELEASE_CHECKLIST.md
+/START_HERE.md
+/VALIDATION_REPORT.txt
+/backend/test-output.txt
+/docs/TEAM_GIT_WORKFLOW.md
+/scripts/make_slides.py
+/slides/
