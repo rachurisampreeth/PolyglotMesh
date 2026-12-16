@@ -1,19 +1,16 @@
-# Benchmark Plan (Fazal + Shagun + Sampreeth)
+# Execution Analytics and benchmarking
 
-## Comparison endpoints
+## Adapter benchmark (v2)
 
-Both paths use **the same pricing formula** and product price from MongoMock:
+The dashboard uses one actual MongoDB product snapshot and an identical bounded integer-cent workload in all adapters. The current Analytics UI fixes product p2, quantity 2, discount 10% and one operation per iteration. The API supports additional inputs and workloads. The first quote is rounded half-up; the batch checksum sums quotes using quantity + i % 5. This is a fixed computation, not a real order.
 
-`total = round(price * quantity * (1 - discountPercent / 100), 2)`.
+- Direct GraalPy: host invokes the fixed Python workload on a fresh restricted context.
+- HTTP GraalPy: host sends the identical input to a loopback HTTP endpoint using the same Python runner; this is the transport-overhead comparison.
+- HTTP Java: loopback HTTP endpoint executes the equivalent integer-cent Java workload; this compares different runtime paths, not language-independent transport alone.
 
-- Path A: GraalPy in-process fresh Context on a shared Engine.
-- Path B: HTTP round-trip to `/mock/price`, Java implementation with configurable 40ms delay.
+There is no artificial delay in v2, and all adapters exclude the same MongoDB lookup. The old `/mock/price` endpoint remains for legacy compatibility but is not benchmarked. Each adapter runs twice as warm-up, then 1–20 measured iterations. Order rotates each round. First observed latency is shown separately; it is not an isolated cold start because the engine and HTTP client may already have been used. Every Python call still gets a fresh context; the fixed source is cached on the shared Engine. Prepared work time measures invocation after context initialization and function definition (not a warmed reusable user context). All warm-up and measured checksums must match the expected integer result. Only one dashboard benchmark may run at once. Avoid other executions while benchmarking.
 
-One warm-up call per adapter is excluded from measured iterations. Actual output records `sampleMs[]`, average, min and max. Because the implementations and overhead differ, and the HTTP mock has artificial delay, **do not infer that GraalVM is natively faster**. Compare numerical result equality separately. Use 10 iterations (original Day 12), record warm-up effect, run order, platform, JDK version, CPU model, loopback connectivity, and memory only if measured.
-
-```bat
-python scripts/compare_ten.py
-```
+For a demonstration, open Analytics and choose 1–20 iterations. With the original Keyboard price, each quote is INR 2700. The dashboard displays average and minimum time for each adapter, a bar chart and the latest ten matching benchmark summaries. Other benchmark records are retained in H2. The advanced API and `scripts/compare_ten.py` can still exercise other workload sizes. Small sample statistics are descriptive, not production latency guarantees. Never assume a particular adapter must be faster.
 
 ## Cold JVM vs Native startup
 

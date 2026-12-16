@@ -12,6 +12,13 @@ public class ComparisonLog {
     public double restAverageMs;
     public int iterations;
     public boolean equalResults;
+    // Nullable columns preserve existing v1 rows in H2.
+    public String benchmarkVersion;
+    public Double httpPythonAverageMs;
+    public Integer operations;
+    public String productId;
+    public Integer quantity;
+    public Double discountPercent;
     protected ComparisonLog() {}
     public ComparisonLog(String id, Instant createdAt, double graalAverageMs,
                          double restAverageMs, int iterations, boolean equalResults) {

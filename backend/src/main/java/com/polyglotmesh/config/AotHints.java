@@ -18,7 +18,9 @@ public class AotHints {
             for (Class<?> type : new Class<?>[]{Snippet.class, ExecutionLog.class, ComparisonLog.class,
                 Models.ExecuteRequest.class, Models.ExecuteResponse.class, Models.ExecutionStep.class,
                 Models.SnippetRequest.class, Models.PricingRequest.class, Models.ComparisonRequest.class,
-                Models.ComparisonResponse.class, Models.TimingStats.class, Models.DataQuery.class}) {
+                Models.ComparisonResponse.class, Models.TimingStats.class, Models.DataQuery.class,
+                com.polyglotmesh.service.BenchmarkWorkload.Input.class,
+                com.polyglotmesh.service.BenchmarkWorkload.Sample.class}) {
                 hints.reflection().registerType(type, MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
                     MemberCategory.INVOKE_PUBLIC_METHODS, MemberCategory.DECLARED_FIELDS);
             }

@@ -319,7 +319,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"mode\": \"single\",\n  \"language\": \"java\",\n  \"code\": \"System.out.println(1);\"\n}",
+          "raw": "{\n  \"mode\": \"single\",\n  \"language\": \"ruby\",\n  \"code\": \"puts 1\"\n}",
           "options": {
             "raw": {
               "language": "json"

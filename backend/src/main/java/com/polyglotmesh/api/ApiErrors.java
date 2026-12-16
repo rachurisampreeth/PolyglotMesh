@@ -20,6 +20,10 @@ public class ApiErrors {
     public ResponseEntity<Map<String, String>> badRequest(Exception e) {
         return ResponseEntity.badRequest().body(Map.of("error", "Invalid request: " + e.getMessage()));
     }
+    @ExceptionHandler(com.polyglotmesh.data.MongoData.Unavailable.class)
+    public ResponseEntity<Map<String, String>> databaseUnavailable(com.polyglotmesh.data.MongoData.Unavailable e) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("error", e.getMessage()));
+    }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> internal(Exception e) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("error", "Server error"));

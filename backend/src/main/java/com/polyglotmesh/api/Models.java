@@ -17,10 +17,15 @@ public final class Models {
                                  @NotBlank String code, Long expectedVersion) {}
     public record PricingRequest(@NotBlank String productId, @Min(1) @Max(10000) int quantity,
                                  @DecimalMin("0.0") @DecimalMax("100.0") double discountPercent) {}
-    public record ComparisonRequest(@NotNull @Valid PricingRequest pricing, @Min(1) @Max(20) int iterations) {}
+    public record ComparisonRequest(@NotNull @Valid PricingRequest pricing, @Min(1) @Max(20) int iterations, Integer operations) {}
     public record TimingStats(String adapter, String measurementType, double averageMs,
-                              double minMs, double maxMs, List<Double> sampleMs) {}
+                              double minMs, double maxMs, List<Double> sampleMs,
+                              double medianMs, double p95Ms, double firstCallMs,
+                              double workAverageMs, List<Double> workSampleMs,
+                              long lastChecksumCents, int mismatches) {}
     public record ComparisonResponse(String id, Object result, boolean equalResults,
-                                     List<TimingStats> metrics, String caveat, Instant timestamp) {}
+                                     List<TimingStats> metrics, String caveat, Instant timestamp,
+                                     int warmups, int operations, PricingRequest pricing,
+                                     double unitPrice, long expectedChecksumCents) {}
     public record DataQuery(String collection, Map<String, Object> filter) {}
 }

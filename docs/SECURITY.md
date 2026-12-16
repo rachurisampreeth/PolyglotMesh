@@ -18,3 +18,13 @@
 **Recommended production architecture**: authenticated API, per-request ephemeral container/VM or sandboxed OS process, unprivileged user, readonly mount, no network policy, cgroup CPU/RAM/IO limits, process watchdog, strict H2/data access policy, rate limiting, secretless execution, observability, and independent security review.
 
 Any demonstration of a denied action should validate absence of side effects, not merely an error label.
+
+## MongoDB catalog
+
+Only products/orders and approved scalar fields are exposed through the bounded `db.find()` bridge. Guest scripts cannot obtain the MongoDB client, credentials, arbitrary operators or write operations. MongoDB is bound to loopback for unauthenticated local development only; enable authentication and appropriate access controls before any nonlocal deployment. Host database I/O has driver timeouts and may not be interrupted immediately by guest cancellation.
+
+## Standalone Java runner
+
+Java single-mode execution uses a separate Docker container with a read-only root, bounded tmpfs, no network, no host bind mounts, non-root UID/GID, dropped capabilities, no-new-privileges, and CPU/RAM/PID quotas. The captured console is bounded; the backend forcibly removes its named container after the request, including on timeout, and pauses Java execution if cleanup cannot be confirmed. See [JAVA_RUNTIME.md](JAVA_RUNTIME.md) for details. This is a local-use design; Docker is not an absolute security boundary and the existing GraalVM runtime limitations still apply.
+
+Custom HashMap Audit supports nested maps and arrays. Its shared Java tree is limited to 1,000 combined map entries/array elements, 10 container levels, 1 MiB of compact JSON (conservative UTF-8 accounting), 80-character keys and 16,384-character strings. Each mutation is validated and rolled back if it violates these bounds. Guest collections are converted into detached Java values before insertion; existing nested containers use guarded live proxies. The WebFlux codec buffer is capped at 2 MB to accommodate the audit request envelope. These are data-tree limits, not a cap on arbitrary guest allocations or a production security boundary.
